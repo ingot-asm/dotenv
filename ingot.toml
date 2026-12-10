@@ -1,0 +1,24 @@
+# ingot/dotenv — draft manifest (P1-0; PACKAGES.md "The manifest"). Read by
+# tools/modules.sh and tools/deps.sh while every package still lives in the
+# framework repository.
+name         = "ingot/dotenv"
+version      = "0.1.0"
+description  = "A RAW package: the .env parser (the phpdotenv subset Ingot implements), zero-copy over the caller's text. Bridge/Ingot adds env() and .env loading."
+license      = "MIT"
+abi          = 1
+targets      = ["linux-x86_64", "linux-arm64", "darwin-arm64"]
+capabilities = []
+
+# Only the platform's os.inc (sections), at assembly time: no code is linked.
+[require]
+"ingot/platform" = "*"
+
+[bridges]
+ingot = "ingot/core ^0.1"   # src/Bridge/Ingot/: .env loading, env(), env_or
+
+[build]
+sources = ["src"]
+headers = ["include"]
+
+[test]
+run = "tests/raw.sh"   # standalone: assembles with no Ingot header, nothing undefined
